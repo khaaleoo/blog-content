@@ -9,7 +9,7 @@ series: rate-limiter-golang
 seriesOrder: 2
 ---
 
-In [Part 1](https://dev.to/khaleo/rate-limiter-in-system-design-part-1-concepts-and-applications-1b6n), I provided a general introduction at the conceptual level. In Part 2, I will discuss the most commonly used algorithms when building a Rate Limiter system. Each algorithm has its advantages and disadvantages, so let's explore them together.
+In [Part 1](/blog/rate-limiter-in-system-design-part-1-concepts-and-applications), I provided a general introduction at the conceptual level. In Part 2, I will discuss the most commonly used algorithms when building a Rate Limiter system. Each algorithm has its advantages and disadvantages, so let's explore them together.
 
 ## Leaky Bucket
 
@@ -125,5 +125,5 @@ The advantages of this algorithm include addressing the drawbacks of the two alg
 
 Here are some commonly used algorithms for building a Rate Limiter system. If there are any other algorithms or better ones, please let me and everyone else know!
 
-Part 1: [Rate Limiter in System Design. Part 1 - Concepts and Applications](https://dev.to/khaleo/rate-limiter-in-system-design-part-1-concepts-and-applications-1b6n)  
+Part 1: [Rate Limiter in System Design. Part 1 - Concepts and Applications](/blog/rate-limiter-in-system-design-part-1-concepts-and-applications)  
 Thank you all.

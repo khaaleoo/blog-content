@@ -85,6 +85,6 @@ In summary, Rate Limiters are crucial for larger-scale systems as they play a si
 
 # **V. Conclusion and Next Steps**
 
-In [Part 2](https://dev.to/khaleo/rate-limiter-in-system-design-part-2-commonly-used-algorithms-45bp) of the article, I will provide detailed explanations of these algorithms. Stay tuned!
+In [Part 2](/blog/rate-limiter-in-system-design-part-2-commonly-used-algorithms) of the article, I will provide detailed explanations of these algorithms. Stay tuned!
 
 Thank you all for reading the article.

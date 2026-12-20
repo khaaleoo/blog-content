@@ -8,7 +8,7 @@ tags: [notion, nextjs, SEO, CMS]
 cover: https://res.cloudinary.com/dl2s04kym/image/upload/v1783260378/site/blog/upgrading-notion-nextjs-mini-kit-header.png
 ---
 
-A while back I wrote [Building a personal blog with Next.js and Notion](https://www.lexuankha.com/blog/guide-to-building-a-personal-blog-with-next-js-and-notion), which walked through setting up a blog with `notion-nextjs-mini-kit`. Since then I've kept building on top of it for my own blog, and a few of those changes are worth writing down — not as "nice to have" extras, but as the parts I'd consider essential if you're running this in production today.
+A while back I wrote [Building a personal blog with Next.js and Notion](/blog/guide-to-building-a-personal-blog-with-next-js-and-notion), which walked through setting up a blog with `notion-nextjs-mini-kit`. Since then I've kept building on top of it for my own blog, and a few of those changes are worth writing down — not as "nice to have" extras, but as the parts I'd consider essential if you're running this in production today.
 
 This post covers three of them: how the Notion renderer works now, how publishing became fully automatic, and which SEO pieces I added that cost almost nothing to ship.
 
@@ -64,6 +64,6 @@ Happy coding! 🙌🏻
 
 ### References
 
-- Original guide: [Building a personal blog with Next.js and Notion](https://www.lexuankha.com/blog/guide-to-building-a-personal-blog-with-next-js-and-notion)
+- Original guide: [Building a personal blog with Next.js and Notion](/blog/guide-to-building-a-personal-blog-with-next-js-and-notion)
 - notion-nextjs-mini-kit: [github.com/khaaleoo/notion-nextjs-mini-kit](http://github.com/khaaleoo/notion-nextjs-mini-kit)
 - [Notion API reference](https://developers.notion.com/reference/intro)

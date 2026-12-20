@@ -53,7 +53,7 @@ Based on the created database structure, we will create some sample records as f
 
 # IV. Using notion-nextjs-mini-kit
 
-1\. You can follow the instructions to clone and run the NextJs source code on your machine [**here**](https://github.com/transitive-bullshit/notion-nextjs-mini-kit).
+1\. You can follow the instructions to clone and run the NextJs source code on your machine [**here**](https://github.com/khaaleoo/notion-nextjs-mini-kit).
 
 2\. As per the installation instructions, you will need to replace 2 environment variables.
 

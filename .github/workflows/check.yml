@@ -1,0 +1,27 @@
+name: check content
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Frontmatter and links
+        run: |
+          fail=0
+          for f in posts/*/index.md; do
+            d=$(basename "$(dirname "$f")")
+            for k in title slug description date status; do
+              grep -q "^$k:" "$f" || { echo "::error file=$f::missing $k"; fail=1; }
+            done
+            grep -q "^slug: $d\$" "$f" || { echo "::error file=$f::slug must equal folder name"; fail=1; }
+          done
+          if grep -rEl "secure\.notion-static|amazonaws\.com|notion-file-block" posts; then
+            echo "::error::expiring Notion image URLs found"; fail=1
+          fi
+          exit $fail
+      - name: Trigger site rebuild
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -n "$HOOK" ]; then curl -fsS -X POST "$HOOK"; else echo "VERCEL_DEPLOY_HOOK not set, skipping"; fi

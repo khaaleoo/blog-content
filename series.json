@@ -1,0 +1,20 @@
+{
+  "golang-design-patterns": {
+    "title": "Design patterns in Go",
+    "description": "The classic creational, structural and behavioral patterns, each written as a small Go program you can run.",
+    "color": "#00788c",
+    "colorDark": "#3cc9dd"
+  },
+  "cockroachdb-intro": {
+    "title": "Introduction to CockroachDB",
+    "description": "From the architecture under the hood to transactions, multi-region setups and query tuning.",
+    "color": "#5b2be0",
+    "colorDark": "#a58bff"
+  },
+  "rate-limiter-golang": {
+    "title": "Rate limiting in system design",
+    "description": "Why services limit requests, the algorithms behind it, and a working Gin middleware in Go.",
+    "color": "#b25e00",
+    "colorDark": "#f0a24a"
+  }
+}

@@ -35,7 +35,42 @@ A forest rendering system with thousands of trees:
 4. Each `Tree` stores only its position (x, y) and a pointer to the shared `TreeType`
 5. `GetTreeType()` acts as the factory: returns an existing `TreeType` from cache, or creates a new one
 
-![Flyweight Pattern Class Diagram](https://res.cloudinary.com/dl2s04kym/image/upload/v1782634884/site/blog/flyweight_class_diagram.png)
+```mermaid
+classDiagram
+    class TreeType {
+        <<flyweight>>
+        Name string
+        Color string
+        Texture string
+        Render(x, y int)
+    }
+    class tree_factory {
+        <<factory>>
+        treeTypes map[string]*TreeType
+        GetTreeType(name, color, texture) *TreeType
+        TreeTypeCount() int
+    }
+    class Tree {
+        X int
+        Y int
+        TreeType *TreeType
+        Render()
+    }
+    class Forest {
+        trees []*Tree
+        PlantTree(x, y int, name, color, texture string)
+        Render()
+        Count() int
+    }
+    note for TreeType "Name, Color, Texture: intrinsic state (shared)\nRender uses both intrinsic + extrinsic state"
+    note for tree_factory "GetTreeType: cache hit returns existing, cache miss creates + stores"
+    note for Tree "X, Y: extrinsic state (context)\nTreeType: shared flyweight\nRender delegates TreeType.Render(t.X, t.Y)"
+    note for Forest "PlantTree: GetTreeType(...) + append &Tree{}\nRender: range trees, t.Render()"
+    tree_factory ..> TreeType : creates
+    Tree ..> TreeType : references
+    Forest ..> Tree : contains
+    Forest ..> tree_factory : calls
+```
 
 ## III. Implementation
 

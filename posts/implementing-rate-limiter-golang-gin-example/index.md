@@ -33,7 +33,24 @@ For a practical example, I need to address some requirements as follows:
 
 These are simple requirements. Let's get started!
 
-![](./img-01.png)
+```mermaid
+sequenceDiagram
+  title RateLimiter Basic Flow
+  actor IP_1
+  participant Middleware
+  participant API
+  Note over IP_1,API: Middleware config: 1 IP/ 1 minute/ 1 request<br/><br/>These requestes are made by the same IP address and in one minute<br/>The first request is permitted, but the second request is not permitted
+  alt IP is permitted
+    IP_1->>Middleware: 1st request [at minute 0]
+    IP_1->>Middleware: 2nd request [at minute 0]
+    Middleware->>Middleware: verify 1st request
+    Middleware->>API: get assets
+    Middleware-->>IP_1: assets
+  else IP is not permitted
+    Middleware->>Middleware: verify 2nd request
+    Middleware--)IP_1: error [code: 429]
+  end
+```
 
 # **III. Setup project**
 

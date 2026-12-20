@@ -10,8 +10,6 @@ seriesOrder: 7
 cover: https://res.cloudinary.com/dl2s04kym/image/upload/v1782544271/composite_header_5x1_ofax0p.png
 ---
 
-![](https://res.cloudinary.com/dl2s04kym/image/upload/v1782544271/composite_og_16x9_euh2su.png)
-
 # I. Composite — Structural Pattern
 
 The **Composite pattern** is a structural design pattern that lets you compose objects into tree structures to represent part-whole hierarchies. It allows clients to treat individual objects and groups of objects uniformly.
@@ -34,7 +32,49 @@ Imagine a **file system** with folders and files:
 4. When you call `Print()` on a `Folder`, it recursively prints all of its children, indented by depth level
 5. The client code doesn't need to know whether it's dealing with a leaf or a composite — it just calls `Print()`
 
-![Composite Pattern Class Diagram](https://res.cloudinary.com/dl2s04kym/image/upload/v1782544270/composite_class_diagram_prd9rg.png)
+```mermaid
+classDiagram
+direction TB
+class Component {
+  <<interface>>
+  GetName() string
+  Print(args ...interface#123;#125;)
+}
+class File {
+  name string
+  GetName() string
+  SetName(name string)
+  Print(args ...interface#123;#125;)
+}
+class Folder {
+  name string
+  components []Component
+  GetName() string
+  SetName(name string)
+  Add(c ...Component)
+  Print(args ...interface#123;#125;)
+}
+note for Component "renders tree recursively"
+note for File "Print calls fmt.Println(m.GetName())"
+note for Folder "Print recurses into components"
+File ..|> Component : implements
+Folder ..|> Component : implements
+Folder o-- Component : contains
+```
+
+Usage example:
+
+```go
+root := &Folder{name: "root"}
+docs := &Folder{name: "docs"}
+docs.Add(&File{name: "readme.md"})
+root.Add(docs, &File{name: "main.go"})
+root.Print()
+// Output: root
+// |--docs
+// |--readme.md
+// |--main.go
+```
 
 ## III. Implementation
 

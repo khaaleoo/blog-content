@@ -29,7 +29,31 @@ A coffee shop where placing an order should trigger multiple independent reactio
 
 When `PlaceOrder` is called once, both Barista and Cashier react independently — CoffeeShop never calls them by name.
 
-![Class Diagram](https://res.cloudinary.com/dl2s04kym/image/upload/v1783065805/site/blog/golang-observer-class-diagram.png)
+```mermaid
+classDiagram
+    class Observer {
+        <<interface>>
+        +Update(orderID, drinkName string)
+    }
+    class CoffeeShop {
+        -observers []Observer
+        +Subscribe(o Observer)
+        +PlaceOrder(orderID, drink)
+    }
+    class Barista {
+        -Name string
+        +Update(orderID, drink)
+    }
+    class Cashier {
+        -Name string
+        +Update(orderID, drink)
+    }
+    note for Barista "Update: starts brewing"
+    note for Cashier "Update: logs the receipt"
+    CoffeeShop -- Observer : holds
+    Barista ..|> Observer : implements
+    Cashier ..|> Observer : implements
+```
 
 ## III. Implementation
 

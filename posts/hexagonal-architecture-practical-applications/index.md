@@ -27,7 +27,36 @@ Application with architecture (source: Internet)
 
 # III. What Is Hexagonal Architecture?
 
-![](./img-03.png)
+```mermaid
+flowchart LR
+  subgraph Driving["Driving side"]
+    direction TB
+    C1["Laptop"]
+    C2["Point-of-sale terminal"]
+    C3["Mobile phone"]
+  end
+  subgraph Hex["Hexagon"]
+    direction LR
+    P1["Ports"]
+    R1["Repositories"]
+    BIZ(("BIZ"))
+    R2["Repositories"]
+    P2["Ports"]
+    P1 --> R1 --> BIZ --> R2 --> P2
+  end
+  subgraph Driven["Driven side"]
+    direction TB
+    D1[("Database")]
+    D2["Email"]
+    D3["Notification"]
+  end
+  C1 --> P1
+  C2 --> P1
+  C3 --> P1
+  P2 --> D1
+  P2 --> D2
+  P2 --> D3
+```
 
 - Hexagonal Architecture (also known as the ports and adapters architecture) is a software design pattern. It focuses on building applications around business/application logic that is not affected by or dependent on any external components, interacting with them only through ports/adapters.
 - Because of its independence, you can easily switch between data sources (libraries/frameworks) without impacting the business/application logic. Inputs and outputs of data sources are placed on the sides of the hexagon.
@@ -52,7 +81,12 @@ How can we review or maintain it. In my case, no way (just kidding, I still have
 
 - Separate business/application logic from other components
 
-  ![](./img-05.png)
+  ```mermaid
+  flowchart TB
+    A["Business stuff"]
+    B["Delivery stuff"]
+    A ~~~ B
+  ```
 - With business stuff:
 
   ![](./img-06.png)
@@ -61,18 +95,58 @@ How can we review or maintain it. In my case, no way (just kidding, I still have
   ![](./img-07.png)
 - Divide business code into Domain and Use Cases
 
-  ![](./img-08.png)
+  ```mermaid
+  flowchart TB
+    subgraph Business["Business stuff"]
+      direction TB
+      D["Domain"]
+      U["Use cases"]
+      D ~~~ U
+    end
+    Business ~~~ DS["Delivery stuff"]
+  ```
 - External components may depend on internal ones, but not the other way around
 
-  ![](./img-09.png)
+  ```mermaid
+  flowchart TB
+    subgraph UI["UI"]
+      subgraph Adapter["Adapter"]
+        subgraph Infra["Infrastructure"]
+          subgraph UC["Use cases"]
+            Domain["Domain"]
+          end
+        end
+      end
+    end
+  ```
 
-  ![](./img-10.png)
+  ```mermaid
+  flowchart TB
+    subgraph Indep["Independent of the framework"]
+      direction TB
+      Domain["Domain"] ~~~ UC["Use cases"] ~~~ Infra["Infrastructure"]
+    end
+    subgraph FW["The framework (TM)"]
+      direction TB
+      Adapter["Adapter"] ~~~ UI["UI"]
+    end
+    Indep ~~~ FW
+  ```
 
 # VI. Implementation
 
 Logic code is divided into two parts:
 
-![](./img-11.png)
+```text
+domain/
+  models
+  repositories
+  services
+infrastructure/
+  http
+  instances
+  repositories
+```
 
 - **Domain**
   - `models`: Create necessary models, types, or interfaces

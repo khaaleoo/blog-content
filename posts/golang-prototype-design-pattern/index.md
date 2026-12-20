@@ -34,7 +34,41 @@ Imagine a **web page generator**. Every page on the site shares one of two layou
 
 Instead of re-building `MainLayout` for every new page, we keep a single cached instance (`MainLayoutIns`) and **clone** it each time `NewPage()` is called. Each `Page` gets its own independent copy — mutations to one page's layout never bleed into another.
 
-![Prototype Class Diagram](https://res.cloudinary.com/dl2s04kym/image/upload/v1782151288/Prototype_Pattern_Class_Diagram_pomres.png)
+```mermaid
+classDiagram
+    class Layout {
+        Header string
+        Body string
+        Footer string
+        cloneLayout() *Layout
+    }
+    class BlankLayoutIns {
+        <<singleton prototype>>
+        Header: ""
+        Body: ""
+        Footer: ""
+        var BlankLayoutIns = &Layout
+    }
+    class MainLayoutIns {
+        <<singleton prototype>>
+        Header: "nav"
+        Body: ""
+        Footer: "footer"
+        var MainLayoutIns = &Layout
+    }
+    class Page {
+        Path string
+        Layout *Layout
+        NewPage(path, layoutType) *Page
+    }
+    note for Layout "cloneLayout returns a deep copy"
+    note for Page "NewPage calls cloneLayout() on the prototype"
+    BlankLayoutIns --|> Layout : extends
+    MainLayoutIns --|> Layout : extends
+    Page ..> Layout : clones
+    Page ..> BlankLayoutIns : uses proto
+    Page ..> MainLayoutIns : uses proto
+```
 
 ---
 

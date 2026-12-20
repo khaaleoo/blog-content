@@ -16,8 +16,6 @@ In [Part 1](/blog/cockroachdb-distributed-sql-database), we covered what Cockroa
 
 Understanding the internals will help you make better design decisions, debug production issues, and appreciate why CockroachDB behaves the way it does.
 
-![](https://res.cloudinary.com/dl2s04kym/image/upload/v1780128542/cockroach-db-part2-16x9_qn40ie.png)
-
 # II. The Node — CockroachDB's Basic Building Block
 
 A **CockroachDB cluster** is made up of multiple **nodes** — each node is simply a running CockroachDB process, typically on its own machine or VM.

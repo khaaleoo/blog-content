@@ -10,8 +10,6 @@ seriesOrder: 6
 cover: https://res.cloudinary.com/dl2s04kym/image/upload/v1782140139/site/blog/adapter_header_5x1.png
 ---
 
-![](https://res.cloudinary.com/dl2s04kym/image/upload/v1782140139/site/blog/adapter_header_5x1.png)
-
 # I. Adapter - Structural Pattern
 
 The **Adapter** is a Structural Design Pattern that allows objects with **incompatible interfaces** to work together. It acts as a wrapper — taking an existing class and adapting it to a target interface that the client expects, without changing either the client or the original class.
@@ -37,7 +35,41 @@ This scenario introduces the following components:
 
 The class diagram for the above scenario:
 
-![](https://res.cloudinary.com/dl2s04kym/image/upload/v1782140143/site/blog/adapter_class_diagram.png)
+```mermaid
+classDiagram
+direction LR
+class Client {
+  Get(http Http, url string) (interface#123;#125;, error)
+}
+class Http {
+  <<interface>>
+  +Get(url string) (interface#123;#125;, error)
+}
+class FetchAdapter {
+  Instance *Fetch
+  Get(url string) (interface#123;#125;, error)
+}
+class AxiosAdapter {
+  Instance *Axios
+  Get(url string) (interface#123;#125;, error)
+}
+class Fetch {
+  Get(url string) (interface#123;#125;, error)
+}
+class Axios {
+  Get(url string) (interface#123;#125;, error)
+}
+note for Client "delegates to http.Get(url)"
+note for FetchAdapter "Get calls m.Instance.Get(url)"
+note for AxiosAdapter "Get calls m.Instance.Get(url)"
+note for Fetch "prints: Http Get with Fetch: url"
+note for Axios "prints: Http Get with Axios: url"
+Client --> Http : uses
+FetchAdapter ..|> Http : implements
+AxiosAdapter ..|> Http : implements
+FetchAdapter ..> Fetch : wraps
+AxiosAdapter ..> Axios : wraps
+```
 
 ## III. Implementation
 

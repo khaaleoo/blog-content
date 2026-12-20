@@ -16,8 +16,6 @@ One of the most powerful — and unique — capabilities of CockroachDB is **nat
 
 In this part, we'll explore how multi-region clusters work, the different table locality types, and the latency trade-offs involved.
 
-![](https://res.cloudinary.com/dl2s04kym/image/upload/v1780128533/cockroach-db-part5-16x9_duufzx.png)
-
 # II. Why Geo-Distribution Matters
 
 For applications with a global user base, the challenge is familiar: data stored in `us-east-1` has high latency for users in Southeast Asia or Europe. Traditional solutions involve:

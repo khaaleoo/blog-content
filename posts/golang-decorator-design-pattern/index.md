@@ -40,7 +40,48 @@ An HTTP client that needs logging and retry capabilities:
 5. Decorators can be chained: `RetryDecorator → LoggingDecorator → FetchAdapter`
 6. The client just calls `.Get()` on the outermost decorator — unaware of the chain
 
-![Decorator Pattern Class Diagram](https://res.cloudinary.com/dl2s04kym/image/upload/v1782632476/site/blog/decorator_class_diagram.png)
+```mermaid
+classDiagram
+direction TB
+class Http {
+  <<interface>>
+  Get(url string) (interface#123;#125;, error)
+}
+class FetchAdapter {
+  Get(url string) (interface#123;#125;, error)
+}
+class LoggingDecorator {
+  Inner Http
+  Get(url string) (interface#123;#125;, error)
+}
+class RetryDecorator {
+  Inner Http
+  Retries int
+  Get(url string) (interface#123;#125;, error)
+}
+note for Http "from adapter package"
+note for FetchAdapter "concrete Http implementation, delegates to Fetch.Get()"
+note for LoggingDecorator "logs Requesting url, calls Inner.Get(url), logs success or failure"
+note for RetryDecorator "tries Inner.Get() up to Retries+1 times"
+FetchAdapter ..|> Http : implements
+LoggingDecorator ..|> Http : implements
+LoggingDecorator o--> Http : wraps
+RetryDecorator ..|> Http : implements
+RetryDecorator o--> Http : wraps
+```
+
+Chain decorators:
+
+```go
+base := &FetchAdapter{Instance: &Fetch{}}
+logged := &LoggingDecorator{Inner: base}
+retried := &RetryDecorator{Inner: logged, Retries: 3}
+retried.Get("https://example.com")
+// Requesting https://example.com
+// Http Get with Fetch: https://example.com
+// Request succeeded: https://example.com
+// (retry wraps around: retries on error)
+```
 
 ## III. Implementation
 

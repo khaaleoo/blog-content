@@ -9,8 +9,6 @@ series: cockroachdb-intro
 seriesOrder: 1
 ---
 
-![cockroachdb-summarize](./cockroachdb-summarize.png)
-
 ## Overview
 
 In this comprehensive guide, we'll explore CockroachDB—a revolutionary distributed SQL database that's changing how we think about data management. From understanding database evolution to mastering ACID guarantees, you'll discover why CockroachDB is becoming the go-to choice for modern applications that demand both scalability and reliability.

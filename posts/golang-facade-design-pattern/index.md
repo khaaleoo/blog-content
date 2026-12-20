@@ -39,7 +39,38 @@ A file storage system built on top of the Composite pattern:
 4. `ListAll()` delegates to `root.Print()` which uses Composite's recursive tree printing
 5. The client never touches `composite.Folder` or `composite.File` directly
 
-![Facade Pattern Class Diagram](https://res.cloudinary.com/dl2s04kym/image/upload/v1782633271/site/blog/facade_class_diagram.png)
+```mermaid
+classDiagram
+    class Client {
+        storage.SaveFile(...)
+        storage.ListAll()
+    }
+    class StorageFacade {
+        -root *composite.Folder
+        -folders map[string]*composite.Folder
+        +NewStorageFacade(rootName string) *StorageFacade
+        +SaveFile(folderPath, fileName string)
+        +ListAll()
+        +Summary() string
+    }
+    class Folder {
+        -name string
+        -components []Component
+        +Add(c ...Component)
+        +Print(args ...interface#123;#125;)
+    }
+    class File {
+        -name string
+        +SetName(name string)
+        +Print(args ...interface#123;#125;)
+    }
+    note for StorageFacade "SaveFile: ensureFolder() + adds File to Folder\nListAll: root.Print(), delegates to Composite"
+    note for Folder "package composite\nPrint: recursive tree print"
+    note for File "package composite"
+    Client --> StorageFacade : uses
+    StorageFacade ..> Folder : creates
+    StorageFacade ..> File : creates
+```
 
 ## III. Implementation
 

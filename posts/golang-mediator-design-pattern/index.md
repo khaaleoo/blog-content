@@ -29,7 +29,38 @@ A coffee shop where the cashier and the barista never call each other directly â
 
 Neither `Cashier` nor `Barista` holds a reference to the other â€” they only know about `Mediator`.
 
-![Class Diagram](https://res.cloudinary.com/dl2s04kym/image/upload/v1783231439/site/blog/golang-mediator-class-diagram.png)
+```mermaid
+classDiagram
+    class Mediator {
+        <<interface>>
+        +Notify(sender, event) string
+    }
+    class CoffeeShopMediator {
+        -cashier *Cashier
+        -barista *Barista
+        +NewCoffeeShopMediator()
+        +SetCashier(c *Cashier)
+        +SetBarista(b *Barista)
+        +Notify(sender, event) string
+    }
+    class Cashier {
+        +Name string
+        -mediator Mediator
+        +TakeOrder(drinkName) string
+        +CallCustomer(drinkName) string
+    }
+    class Barista {
+        +Name string
+        -mediator Mediator
+        +PrepareDrink(drinkName) string
+        +FinishDrink(drinkName) string
+    }
+    CoffeeShopMediator ..|> Mediator : implements
+    Cashier ..> Mediator : notifies via
+    Barista ..> Mediator : notifies via
+    CoffeeShopMediator -- Cashier : coordinates
+    CoffeeShopMediator -- Barista : coordinates
+```
 
 ## III. Implementation
 

@@ -28,7 +28,45 @@ Imagine a manufacturing line controlled by a remote controller. The remote can i
 4. **Invoker** (`ManufacturingRemote`) — holds a history of commands; calls `Run()` to execute and `UndoLast()` to reverse.
 5. **Client** — wires everything together: creates the context, instantiates commands, and hands them to the remote.
 
-![Class Diagram](https://res.cloudinary.com/dl2s04kym/image/upload/v1782661904/site/blog/command-class-diagram.png)
+```mermaid
+classDiagram
+direction TB
+class Command {
+  <<interface>>
+  Execute() string
+  Undo() string
+}
+class ManufacturingRemote {
+  -history []Command
+  +Run(cmd Command) string
+  +UndoLast() string
+  +NewManufacturingRemote()
+}
+class ManufacturingContext {
+  -parts []string
+  +Snapshot() string
+  +NewManufacturingContext()
+}
+class AddWheelsCommand {
+  -ctx *ManufacturingContext
+  +Execute() string
+  +Undo() string
+}
+class PaintFrameCommand {
+  -ctx *ManufacturingContext
+  +Execute() string
+  +Undo() string
+}
+note for ManufacturingRemote "Invoker"
+note for ManufacturingContext "Receiver"
+note for AddWheelsCommand "ConcreteCommand"
+note for PaintFrameCommand "ConcreteCommand"
+ManufacturingRemote --> Command : holds
+AddWheelsCommand ..|> Command : implements
+PaintFrameCommand ..|> Command : implements
+AddWheelsCommand --> ManufacturingContext : uses
+PaintFrameCommand --> ManufacturingContext : uses
+```
 
 ## III. Implementation
 

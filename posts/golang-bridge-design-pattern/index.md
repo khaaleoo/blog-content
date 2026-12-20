@@ -34,7 +34,46 @@ A printing management system:
 4. `Computer` holds a `Printer` reference and delegates the actual printing to it
 5. Swapping printers at runtime is as simple as calling `SetPrinter()`
 
-![Bridge Pattern Class Diagram](https://res.cloudinary.com/dl2s04kym/image/upload/v1782631286/site/blog/bridge_class_diagram.png)
+```mermaid
+classDiagram
+direction TB
+class Computer {
+  <<interface>>
+  Print() error
+  SetPrinter(printer Printer)
+}
+class Printer {
+  <<interface>>
+  Print() error
+}
+class MacOS {
+  printer Printer
+  Print() error
+  SetPrinter(printer Printer)
+}
+class Window {
+  printer Printer
+  Print() error
+  SetPrinter(printer Printer)
+}
+class HP {
+  Print() error
+}
+class Epson {
+  Print() error
+}
+note for Computer "Abstraction: bridges to implementation"
+note for Printer "Implementation: concrete print operation"
+note for MacOS "Print prints MacOS printing... then calls printer.Print()"
+note for Window "Print prints Window printing... then calls printer.Print()"
+note for HP "prints HP printer printing..."
+note for Epson "prints Epson printer printing..."
+Computer o-- Printer : holds (bridge)
+MacOS ..|> Computer : implements
+Window ..|> Computer : implements
+HP ..|> Printer : implements
+Epson ..|> Printer : implements
+```
 
 ## III. Implementation
 

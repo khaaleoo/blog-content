@@ -28,7 +28,46 @@ Imagine an HTTP client pipeline with three middleware layers:
 
 Each handler knows only about the next one. The client that kicks off the chain has no idea how many handlers exist or what they do.
 
-![Class Diagram](https://res.cloudinary.com/dl2s04kym/image/upload/v1782659885/site/blog/chain-class-diagram.png)
+```mermaid
+classDiagram
+direction TB
+class Handler {
+  <<interface>>
+  SetNext(handler Handler) Handler
+  Handle(url string) (interface#123;#125;, error)
+}
+class BaseHandler {
+  next Handler
+  SetNext(handler Handler) Handler
+  nextHandle(url string)
+}
+class AuthHandler {
+  token string
+  NewAuthHandler(token)
+  Handle(url string)
+}
+class RateLimitHandler {
+  limit int64
+  current int64
+  NewRateLimitHandler(limit)
+  Handle(url string)
+}
+class FetchHandler {
+  NewFetchHandler()
+  Handle(url string)
+}
+note for Handler "decides: process or forward to next handler in chain"
+note for AuthHandler "validates token"
+note for RateLimitHandler "atomic counter check"
+note for FetchHandler "terminal: returns response"
+BaseHandler ..|> Handler : implements
+BaseHandler --> Handler : holds
+AuthHandler --|> BaseHandler : embeds
+RateLimitHandler --|> BaseHandler : embeds
+FetchHandler --|> BaseHandler : embeds
+AuthHandler ..> RateLimitHandler : next
+RateLimitHandler ..> FetchHandler : next
+```
 
 ## III. Implementation
 

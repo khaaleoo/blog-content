@@ -30,7 +30,39 @@ A coffee shop's menu, where a client wants to print every item on the menu witho
 
 The client only ever calls `menu.CreateIterator()`, then loops with `HasNext()`/`Next()` — it never touches `menu.items` directly.
 
-![Class Diagram](https://res.cloudinary.com/dl2s04kym/image/upload/v1783179693/site/blog/golang-iterator-class-diagram.png)
+```mermaid
+classDiagram
+    class Collection {
+        <<interface>>
+        +CreateIterator() Iterator
+    }
+    class Iterator {
+        <<interface>>
+        +HasNext() bool
+        +Next() MenuItem
+    }
+    class Menu {
+        -items []MenuItem
+        +NewMenu() *Menu
+        +AddItem(name, price)
+        +CreateIterator() Iterator
+    }
+    class MenuIterator {
+        -menu *Menu
+        -index int
+        +HasNext() bool
+        +Next() MenuItem
+    }
+    class MenuItem {
+        +Name string
+        +Price float64
+    }
+    Menu ..|> Collection : implements
+    MenuIterator ..|> Iterator : implements
+    MenuIterator ..> Menu : reads menu.items
+    Menu --> "*" MenuItem : contains
+    MenuIterator ..> MenuItem : returns
+```
 
 ## III. Implementation
 

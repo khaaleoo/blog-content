@@ -29,7 +29,37 @@ A coffee shop where every hot drink is prepared with the same four-step sequence
 
 `Prepare` never changes regardless of which beverage it's given — only the three delegated steps change.
 
-![Class Diagram](https://res.cloudinary.com/dl2s04kym/image/upload/v1783233239/site/blog/golang-template-method-class-diagram.png)
+```mermaid
+classDiagram
+    class Prepare {
+        <<function>>
+        Prepare(beverage Beverage) []string
+        1. "Boiled water" (fixed)
+        2. beverage.Brew()
+        3. beverage.PourInCup()
+        4. beverage.AddCondiments()
+    }
+    class Beverage {
+        <<interface>>
+        +Brew() string
+        +PourInCup() string
+        +AddCondiments() string
+    }
+    class Coffee {
+        +Brew() string
+        +PourInCup() string
+        +AddCondiments() string
+    }
+    class Tea {
+        +Brew() string
+        +PourInCup() string
+        +AddCondiments() string
+    }
+    Prepare ..> Beverage : calls steps on
+    Beverage <|.. Coffee : implements
+    Beverage <|.. Tea : implements
+    note for Prepare "steps 2-4 vary by beverage"
+```
 
 ## III. Implementation
 

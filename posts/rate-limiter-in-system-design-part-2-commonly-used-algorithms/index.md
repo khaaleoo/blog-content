@@ -19,7 +19,24 @@ Tokens are sent to the server by the user (client), and the server acts as the a
 
 To facilitate visualization, you can refer to the accompanying illustration below:
 
-![](./img-01.png)
+```mermaid
+flowchart TD
+  subgraph L["Bucket has capacity"]
+    direction TB
+    L1["request"] --> LB["Bucket Size (n)"]
+    L2["request"] --> LB
+    L3["request"] --> LB
+    LB -->|"constant leak, one request at a time"| LP["Processing requests by server"]
+  end
+  subgraph R["Bucket has no capacity"]
+    direction TB
+    R1["request"] -. "rejected" .-> RB["Bucket Size (n)"]
+    R2["request"] -. "rejected" .-> RB
+    R3["request"] -. "rejected" .-> RB
+    RB -->|"constant leak, one request at a time"| RP["Processing requests by server"]
+    RN["Server rejects incoming requests (from n+1 th request)"] ~~~ RB
+  end
+```
 
 The Leaky Bucket algorithm is not overly complex to implement and maintain on a server or load balancer. Memory management is also relatively straightforward as everything can be configured from the beginning. Due to its high accuracy and efficient resource utilization, many large-scale systems utilize the Leaky Bucket algorithm as a Rate Limiter, with NGINX being a notable example.
 
@@ -41,7 +58,16 @@ The Fixed Window Counter algorithm (abbreviated as FWC) differs from the Leaky B
 
 When the counter reaches a certain threshold, the request is denied execution and either needs to wait or retry in the next time interval.
 
-![](./img-02.png)
+**Fixed Window Counter Algorithm**
+
+Server config: Window Length: 60 seconds, Window Capacity: 3
+
+| Window | Allowed request | Rejected request |
+| ------ | --------------- | ---------------- |
+| 13:01  | 3               | 2                |
+| 13:02  | 3               | 4                |
+| 13:03  | 2               | 0                |
+| 13:04  | 3               | 1                |
 
 With the Fixed Window Counter algorithm, we have the following complexities:
 
@@ -68,7 +94,18 @@ The Sliding Window Log & Counter algorithm (SWLC) stores and operates based on t
 
 SWLC commonly utilizes an SLA (Service Level Agreement) table, where it logs all user actions. It is a simple key-value structure, with the key consisting of the (token, IP) combination and the value representing the requested data sent by the user.
 
-![](./img-03.png)
+**Sliding Window Log and Counter Algorithm**
+
+Server config: Window Length: 60 seconds, Window User Capacity: 2
+
+Each cell is one request (A, B, C = the user), listed from the bottom of the stack to the top. "(abandoned)" marks a request that was rejected.
+
+| Time  | Requests (bottom to top)                                                  | Abandoned requests |
+| ----- | ------------------------------------------------------------------------- | ------------------ |
+| 13:01 | A, B, A, C, A (abandoned)                                                 | 1                  |
+| 13:02 | C, C, B, C (abandoned), B, A, C (abandoned)                               | 2                  |
+| 13:03 | A, A, B                                                                   | 0                  |
+| 13:04 | A, A, A (abandoned), A (abandoned), A (abandoned), A (abandoned), C       | 4                  |
 
 The Sliding Window Log & Counter algorithm described in the diagram above sets a maximum limit of 2 requests per user within each window. The counter will track and reject any third request from the same user within the same time window.
 

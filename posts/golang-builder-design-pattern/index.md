@@ -10,8 +10,6 @@ seriesOrder: 2
 cover: https://res.cloudinary.com/dl2s04kym/image/upload/v1782018636/site/blog/builder_header_5x1.svg
 ---
 
-![](https://res.cloudinary.com/dl2s04kym/image/upload/v1782018636/site/blog/builder_header_5x1.svg)
-
 # I. Builder - Creational Pattern
 
 The **Builder** is a Creational Design Pattern that lets you construct complex objects **step by step**. Unlike other creational patterns, Builder doesn't require products to have a common interface. This makes it possible to reuse the same construction process to produce different representations of an object.
@@ -32,7 +30,51 @@ This use case introduces the following components:
 
 The class diagram for the above scenario:
 
-![](https://res.cloudinary.com/dl2s04kym/image/upload/v1782055262/site/blog/builder_class_diagram.png)
+```mermaid
+classDiagram
+direction TB
+class ManufacturingDirector {
+  builder BuildProcess
+  Construct()
+  SetBuilder(b BuildProcess)
+}
+class BuildProcess {
+  <<interface>>
+  +SetWheels(wheels int) BuildProcess
+  +SetSeats(seats int) BuildProcess
+  +SetStructure(s string) BuildProcess
+  +Build() VehicleProduct
+}
+class BicycleBuilder {
+  wheels int
+  seats int
+  structure string
+  SetWheels()
+  SetSeats()
+  SetStructure()
+  Build()
+}
+class MotorbikeBuilder {
+  wheels int
+  seats int
+  structure string
+  SetWheels()
+  SetSeats()
+  SetStructure()
+  Build()
+}
+class VehicleProduct {
+  Wheels int
+  Seats int
+  Structure string
+}
+note for BuildProcess "implemented by BicycleBuilder, MotorbikeBuilder"
+ManufacturingDirector --> BuildProcess : uses
+BicycleBuilder ..|> BuildProcess : implements
+MotorbikeBuilder ..|> BuildProcess : implements
+BicycleBuilder ..> VehicleProduct : creates
+MotorbikeBuilder ..> VehicleProduct : creates
+```
 
 ## III. Implementation
 

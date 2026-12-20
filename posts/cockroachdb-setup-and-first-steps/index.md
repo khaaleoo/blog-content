@@ -14,8 +14,6 @@ cover: https://res.cloudinary.com/dl2s04kym/image/upload/v1780144845/cockroach-d
 
 Enough theory — let's get our hands dirty. In this part, we'll set up CockroachDB locally using Docker, connect to it with a standard PostgreSQL client, and run some basic SQL to get a feel for how it works.
 
-![](https://res.cloudinary.com/dl2s04kym/image/upload/v1780144845/cockroach-db-part3-16x9_h8b6ak.png)
-
 # II. Local Setup with Docker
 
 The fastest way to get started is with Docker. You don't need to install anything on your machine directly.

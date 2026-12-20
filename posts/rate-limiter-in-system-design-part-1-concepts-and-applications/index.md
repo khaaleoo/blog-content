@@ -28,7 +28,36 @@ Surely, you may have encountered or witnessed one of the following situations:
 
 These are examples of practical situations where rate limiters or similar mechanisms are implemented to control and manage access, ensure security, and prevent abuse or unauthorized usage.
 
-![](./img-01.png)
+```mermaid
+flowchart LR
+  subgraph S1["limited to 5 attempts"]
+    direction LR
+    U1(["User"]) -->|"first 5 attempts"| RL1["Rate Limiter System"]
+    U1 -->|"from 6th attempt"| RL1
+    RL1 -->|"allowed"| SV1[["Server"]]
+    RL1 -. "blocked (X)" .-x SV1
+  end
+  subgraph S2["IP blocker"]
+    direction LR
+    N2(["Normal user"]) --> RL2["Rate Limiter System"]
+    A2["Attackers or User traffic from ofac sanctioned countries"] -. "blocked (X)" .-x RL2
+    RL2 --> SV2[["Server"]]
+  end
+  subgraph S3["one user / 1 OTP / per minute"]
+    direction LR
+    N3(["Normal user"])
+    subgraph M["In one minute"]
+      direction TB
+      F["The first one"]
+      X["The next one"]
+    end
+    N3 --> F
+    N3 --> X
+    F -->|"allowed"| RL3["Rate Limiter System"]
+    X -. "blocked (X)" .-x RL3
+    RL3 --> SV3[["Server"]]
+  end
+```
 
 If you pay close attention, you will notice that examples 1 and 2 are related to the quantity factor, example 3 addresses the agent factor, and finally, we have the time factor. These are indeed the core elements of a Rate Limiter, and a proper Rate Limiter typically combines all three of these factors together.
 

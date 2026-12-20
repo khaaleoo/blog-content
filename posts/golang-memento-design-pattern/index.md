@@ -28,7 +28,38 @@ A coffee shop order editor where a customer can undo their last change:
 
 `History` never reads `drinkName` or `size` directly — it only ever calls `Save()` and `Restore()` on the editor and stores whatever comes back.
 
-![Class Diagram](https://res.cloudinary.com/dl2s04kym/image/upload/v1783232394/site/blog/golang-memento-class-diagram.png)
+```mermaid
+classDiagram
+    class OrderEditor {
+        Originator
+        -drinkName string
+        -size string
+        +NewOrderEditor(drinkName, size)
+        +SetDrinkName(drinkName)
+        +SetSize(size)
+        +Save() Memento
+        +Restore(memento Memento)
+        +Snapshot() string
+    }
+    class Memento {
+        Snapshot
+        -drinkName string
+        -size string
+        +NewMemento(drinkName, size)
+        +DrinkName() string
+        +Size() string
+    }
+    class History {
+        Caretaker
+        -states []Memento
+        +NewHistory()
+        +Backup(editor *OrderEditor)
+        +Undo(editor *OrderEditor) string
+    }
+    OrderEditor ..> Memento : creates / restores
+    History ..> OrderEditor : backs up / undoes
+    History --> "*" Memento : stores
+```
 
 ## III. Implementation
 

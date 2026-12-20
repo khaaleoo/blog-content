@@ -11,8 +11,6 @@ Timing Attack is one of the techniques that hackers exploit by leveraging server
 
 In this article, I will present the most common example of this type of attack and discuss prevention methods using Golang.
 
-![](./img-01.png)
-
 # I. Timing Attack
 
 Timing Attack is a type of side-channel attack in which hackers exploit information obtained from the real-time execution time of a specific logic within a system to gradually deduce the final result. It can be considered a form of manual brute force, as it employs a similar method to deduce the result, but the difference lies in the fact that the hacker needs to invest more effort in analyzing the existing data to determine the next input.

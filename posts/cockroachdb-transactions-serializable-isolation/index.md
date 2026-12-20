@@ -14,8 +14,6 @@ cover: https://res.cloudinary.com/dl2s04kym/image/upload/v1780128524/cockroach-d
 
 One of CockroachDB's most compelling features is its **SERIALIZABLE isolation** — the strongest isolation level defined by the SQL standard. In this part, we'll explore what this means in practice, how CockroachDB handles transaction conflicts, and how to write code that handles them gracefully.
 
-![](https://res.cloudinary.com/dl2s04kym/image/upload/v1780163896/cockroach-db-part4-16x9.png_xdh7cv.jpg)
-
 # II. A Quick Refresher on Isolation Levels
 
 Before diving in, let's quickly recap the SQL isolation levels from weakest to strongest:

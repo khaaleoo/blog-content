@@ -10,8 +10,6 @@ seriesOrder: 3
 cover: https://res.cloudinary.com/dl2s04kym/image/upload/v1781972808/site/blog/factory_method_header.svg
 ---
 
-![](https://res.cloudinary.com/dl2s04kym/image/upload/v1781972381/site/blog/factory_method_header.svg)
-
 # I. Factory Method - Creational Pattern
 
 The **Factory Method** is a Creational Design Pattern that provides an interface for creating objects in a superclass, but allows subclasses — or in Go's case, a dedicated factory function — to decide which class to instantiate.
@@ -38,7 +36,43 @@ This use case introduces the following components:
 
 The class diagram for the above scenario:
 
-![](https://res.cloudinary.com/dl2s04kym/image/upload/v1782017843/site/blog/factory_method_class_diagram.svg)
+```mermaid
+classDiagram
+    class GetCoffeeDrink {
+        <<factory function>>
+        GetCoffeeDrink(name string) (ICoffeeDrink, error)
+    }
+    class ICoffeeDrink {
+        <<interface>>
+        +GetName() string
+        +GetMilkOz() float32
+        +GetCoffeeOz() float32
+    }
+    class CoffeeDrink {
+        Name string
+        MilkOz float32
+        CoffeeOz float32
+    }
+    class Latte {
+        CoffeeDrink
+        Name: "Latte"
+        MilkOz: 8
+        CoffeeOz: 2
+    }
+    class Cappuccino {
+        CoffeeDrink
+        Name: "Cappuccino"
+        MilkOz: 4
+        CoffeeOz: 2
+    }
+    note for ICoffeeDrink "implemented by Latte, Cappuccino"
+    GetCoffeeDrink ..> ICoffeeDrink : returns
+    ICoffeeDrink ..> CoffeeDrink : base struct
+    Latte ..> CoffeeDrink : embeds
+    Cappuccino ..> CoffeeDrink : embeds
+    Latte ..|> ICoffeeDrink : implements
+    Cappuccino ..|> ICoffeeDrink : implements
+```
 
 ## III. Implementation
 

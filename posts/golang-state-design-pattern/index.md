@@ -30,7 +30,43 @@ A coffee order that moves through a fixed lifecycle:
 
 Each state decides for itself what the *next* state is — Order never needs to know the full lifecycle graph.
 
-![Class Diagram](https://res.cloudinary.com/dl2s04kym/image/upload/v1783068024/site/blog/golang-state-class-diagram.png)
+```mermaid
+classDiagram
+    class OrderState {
+        <<interface>>
+        +Next(order *Order) string
+        +Status() string
+    }
+    class Order {
+        -state OrderState
+        +Advance() string
+        +Status() string
+    }
+    class PendingState {
+        -order *Order
+        +Next(order) string
+        +Status() string
+    }
+    class BrewingState {
+        -order *Order
+        +Next(order) string
+        +Status() string
+    }
+    class ServedState {
+        -order *Order
+        +Next(order) string
+        +Status() string
+    }
+    Order --> OrderState : holds
+    OrderState <|.. PendingState : implements
+    OrderState <|.. BrewingState : implements
+    OrderState <|.. ServedState : implements
+    PendingState ..> BrewingState : transitions
+    BrewingState ..> ServedState : transitions
+    note for PendingState "// -> BrewingState"
+    note for BrewingState "// -> ServedState"
+    note for ServedState "// terminal state"
+```
 
 ## III. Implementation
 

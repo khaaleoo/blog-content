@@ -30,7 +30,42 @@ A coffee shop checkout where the pricing rule depends on the type of customer:
 
 Swapping strategies at runtime via `SetStrategy` changes Checkout's behavior without touching its code.
 
-![Class Diagram](https://res.cloudinary.com/dl2s04kym/image/upload/v1783069471/site/blog/golang-strategy-class-diagram.png)
+```mermaid
+classDiagram
+    class PricingStrategy {
+        <<interface>>
+        +Calculate(basePrice float64) float64
+        +Name() string
+    }
+    class Checkout {
+        -strategy PricingStrategy
+        +SetStrategy(s)
+        +Total(basePrice float64) float64
+        +StrategyName() string
+    }
+    class RegularPricing {
+        <<struct>>
+        +Calculate(basePrice) float64
+        +Name() string
+    }
+    class HappyHourPricing {
+        <<struct>>
+        +Calculate(basePrice) float64
+        +Name() string
+    }
+    class VIPPricing {
+        <<struct>>
+        +Calculate(basePrice) float64
+        +Name() string
+    }
+    Checkout --> PricingStrategy : holds
+    PricingStrategy <|.. RegularPricing : implements
+    PricingStrategy <|.. HappyHourPricing : implements
+    PricingStrategy <|.. VIPPricing : implements
+    note for RegularPricing "// returns basePrice"
+    note for HappyHourPricing "// returns basePrice * 0.8"
+    note for VIPPricing "// returns basePrice * 0.7"
+```
 
 ## III. Implementation
 

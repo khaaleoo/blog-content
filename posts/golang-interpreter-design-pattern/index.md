@@ -29,7 +29,37 @@ A coffee shop order total built from a small arithmetic grammar — numbers, add
 
 Because `AddExpression` and `SubtractExpression` hold the `Expression` interface rather than a concrete type, any mix of number, add, and subtract nodes can be nested arbitrarily deep to represent an expression like `(5.00 + 2.00) - 1.50`.
 
-![Class Diagram](https://res.cloudinary.com/dl2s04kym/image/upload/v1783236077/site/blog/golang-interpreter-class-diagram.png)
+```mermaid
+classDiagram
+    class Expression {
+        <<interface>>
+        +Interpret() float64
+    }
+    class NumberExpression {
+        Terminal Expression
+        -value float64
+        +NewNumberExpression(value)
+        +Interpret() float64
+    }
+    class AddExpression {
+        Non-terminal Expression
+        -left Expression
+        -right Expression
+        +NewAddExpression(left, right)
+        +Interpret() float64
+    }
+    class SubtractExpression {
+        Non-terminal Expression
+        -left Expression
+        -right Expression
+        +NewSubtractExpression(l, r)
+        +Interpret() float64
+    }
+    note for SubtractExpression "AddExpression and SubtractExpression hold their left/right fields as the Expression interface, recursively composing any mix of expression types into a tree."
+    NumberExpression ..|> Expression : implements
+    AddExpression ..|> Expression : implements
+    SubtractExpression ..|> Expression : implements
+```
 
 ## III. Implementation
 

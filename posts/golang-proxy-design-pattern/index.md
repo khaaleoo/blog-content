@@ -43,7 +43,38 @@ This use case introduces the mechanism of a Proxy for searching users (User) bet
 
 The class diagram for the above scenario would be depicted as follows:
 
-![Proxy Pattern Class Diagram](https://res.cloudinary.com/dl2s04kym/image/upload/v1782640395/site/blog/proxy_class_diagram.png)
+```mermaid
+classDiagram
+    class UserFinder {
+        <<interface>>
+        Find(ID int) (User, error)
+    }
+    class UsersDB {
+        users []User
+        Find(ID int) (User, error)
+        Add(user User) *UsersDB
+    }
+    class UsersStack {
+        stack []User
+        Find(ID int) (User, error)
+        Add(user User) *UsersStack
+    }
+    class UserFinderProxy {
+        MainDB UsersDB
+        Stack UsersStack
+        Capacity int
+        Find(ID int) (User, error)
+        AddToStack(user User) error
+    }
+    note for UsersDB "Find: search in main DB\nAdd: append to DB"
+    note for UsersStack "Find: search in cache\nAdd: append to stack"
+    note for UserFinderProxy "Find: check Stack first, then MainDB\nAddToStack: FIFO eviction when capacity full"
+    UsersDB ..|> UserFinder : implements
+    UsersStack ..|> UserFinder : implements
+    UserFinderProxy ..|> UserFinder : implements
+    UserFinderProxy --> UsersDB : holds
+    UserFinderProxy --> UsersStack : holds
+```
 
 ## **III. Implementation**
 

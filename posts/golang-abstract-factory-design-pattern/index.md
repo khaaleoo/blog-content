@@ -33,7 +33,69 @@ Imagine a **vehicle shop** that sells two kinds of vehicles: **bicycles** and **
 
 The client calls `BuildFactory(BicycleFactoryType)` or `BuildFactory(MotorbikeFactoryType)` to get the right factory, then calls `factory.NewVehicle(variantType)` to produce the specific product — without ever importing a concrete struct.
 
-![Abstract Factory Class Diagram](https://res.cloudinary.com/dl2s04kym/image/upload/v1782058301/site/blog/abstract_factory_class_diagram.png)
+```mermaid
+classDiagram
+direction TB
+class BuildFactory {
+  <<factory function>>
+  BuildFactory(f int)
+}
+class VehicleFactory {
+  <<interface>>
+  BicycleFactoryType = 1
+  MotorbikeFactoryType = 2
+  +NewVehicle(v int) (Vehicle, error)
+}
+class BicycleFactory {
+  NormalBicycleType = 1
+  SportBicycleType = 2
+  +NewVehicle(v int) (Vehicle, error)
+}
+class MotorbikeFactory {
+  Motorbike125CCType = 1
+  Motorbike150CCType = 2
+  +NewVehicle(v int) (Vehicle, error)
+}
+class Vehicle {
+  <<interface>>
+  +NumWheels() int
+  +NumSeats() int
+}
+class NormalBicycle {
+  NumWheels() 2
+  NumSeats() 1
+  GetType() "Normal"
+}
+class SportBicycle {
+  NumWheels() 1
+  NumSeats() 1
+  GetType() "Sport"
+}
+class Motorbike125CC {
+  NumWheels() 2
+  NumSeats() 2
+  GetCC() "125cc"
+}
+class Motorbike150CC {
+  NumWheels() 2
+  NumSeats() 2
+  GetCC() "150cc"
+}
+note for BuildFactory "returns (VehicleFactory, error)"
+note for BicycleFactory "returns NormalBicycle or SportBicycle"
+note for MotorbikeFactory "returns Motorbike125CC or 150CC"
+BuildFactory --> VehicleFactory : returns
+BicycleFactory ..|> VehicleFactory : implements
+MotorbikeFactory ..|> VehicleFactory : implements
+BicycleFactory ..> NormalBicycle : creates
+BicycleFactory ..> SportBicycle : creates
+MotorbikeFactory ..> Motorbike125CC : creates
+MotorbikeFactory ..> Motorbike150CC : creates
+NormalBicycle ..|> Vehicle : implements
+SportBicycle ..|> Vehicle : implements
+Motorbike125CC ..|> Vehicle : implements
+Motorbike150CC ..|> Vehicle : implements
+```
 
 ---
 

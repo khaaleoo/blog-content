@@ -16,8 +16,6 @@ Singleton is probably the first design pattern that comes to mind when developer
 
 As the name suggests, Singleton means there is only one instance of a given type in the entire program. On the first call, that instance is created and then reused for every subsequent use.
 
-![](https://res.cloudinary.com/dl2s04kym/image/upload/v1780678073/golang-dp-singleton-16x9.png_lmwder.png)
-
 # II. When Should We Use Singleton?
 
 Here are a few common cases where Singleton shows up in real projects:

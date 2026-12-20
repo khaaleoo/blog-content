@@ -14,8 +14,6 @@ cover: https://res.cloudinary.com/dl2s04kym/image/upload/v1780414833/cockroach-d
 
 CockroachDB is powerful, but like any database, poor query patterns or schema design can bottleneck your application. In this final part of the series, we'll look at the tools and techniques for understanding and optimizing query performance.
 
-![](https://res.cloudinary.com/dl2s04kym/image/upload/v1780128541/cockroach-db-part6-16x9_js8c9s.png)
-
 # II. EXPLAIN & EXPLAIN ANALYZE
 
 The starting point for any performance investigation is `EXPLAIN`.

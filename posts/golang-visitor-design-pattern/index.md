@@ -30,7 +30,43 @@ A coffee shop menu made of two item types, with two independent operations that 
 
 Neither `Drink` nor `Pastry` contains any pricing or labeling logic — both live entirely in the visitors, and a third operation (say, a `CalorieVisitor`) could be added without changing `Drink` or `Pastry` at all.
 
-![Class Diagram](https://res.cloudinary.com/dl2s04kym/image/upload/v1783235636/site/blog/golang-visitor-class-diagram.png)
+```mermaid
+classDiagram
+    class MenuItem {
+        <<interface>>
+        +Accept(visitor Visitor) string
+    }
+    class Visitor {
+        <<interface>>
+        +VisitDrink(drink Drink) string
+        +VisitPastry(pastry Pastry) string
+    }
+    class Drink {
+        +Name string
+        +Price float64
+        +NewDrink(name, price)
+        +Accept(visitor Visitor) string
+    }
+    class Pastry {
+        +Name string
+        +Price float64
+        +NewPastry(name, price)
+        +Accept(visitor Visitor) string
+    }
+    class PriceVisitor {
+        +VisitDrink(drink) string
+        +VisitPastry(pastry) string
+    }
+    class LabelVisitor {
+        +VisitDrink(drink) string
+        +VisitPastry(pastry) string
+    }
+    MenuItem <|.. Drink : implements
+    MenuItem <|.. Pastry : implements
+    Visitor <|.. PriceVisitor : implements
+    Visitor <|.. LabelVisitor : implements
+    MenuItem ..> Visitor : Accept(visitor) dispatches to
+```
 
 ## III. Implementation
 

@@ -1,7 +1,7 @@
 ---
 title: "Orchard: clean up the worktrees your coding agents leave behind"
 slug: orchard-orca-worktree-cleanup-plugin
-description: A free Orca plugin that finds every Git worktree on your machine, shows what each one costs in disk space, and removes the ones that are safe to remove.
+description: A free Orca plugin that finds every Git worktree on your machine, shows what each one costs in disk space, and removes what is safe, down to just the node_modules of work you have not finished.
 date: 2026-12-23
 status: published
 tags: [orca, git, ai agents, developer tools]
@@ -10,7 +10,7 @@ cover: https://raw.githubusercontent.com/khaaleoo/blog-content/main/posts/orchar
 
 Running coding agents in parallel is great until you look at your disk. Every task gets its own checkout, every checkout grows its own `node_modules` and build output, and almost none of them clean up after themselves.
 
-I built **Orchard** for that. It is an [Orca](https://github.com/stablyai/orca) plugin that lists your worktrees in one sidebar panel, tells you which ones are safe to delete, and deletes the ones you pick.
+I built **Orchard** for that. It is an [Orca](https://github.com/stablyai/orca) plugin that lists your worktrees in one sidebar panel, tells you which ones are safe to delete, and deletes the ones you pick. Since version 0.3.0 it can also delete just the dependencies and build output, and keep the worktree.
 
 ![Orchard: find and clean every Git worktree](./cover.png)
 
@@ -41,7 +41,9 @@ A cleanup tool is only useful if you trust it with the delete button. Orchard **
 - an agent that Orca reports as working or waiting for permission;
 - anything Git cannot answer for.
 
-An item is **suggested** for removal when it is already merged and has been idle for more than 7 days, or when its folder is simply missing.
+A safe item is **suggested** for removal when it is already merged, has been idle longer than 7 days (you can change that), or its folder is simply missing. The only stray folders suggested are empty ones.
+
+There is also **Clean safe items**, one button for both worktrees and Docker's build cache. Nobody reviews each row there, so it is stricter: a merged worktree still has to be idle first.
 
 ```mermaid
 flowchart TB
@@ -54,6 +56,22 @@ flowchart TB
 ```
 
 That second check matters. If you, or an agent, started using a worktree after the scan, it stays.
+
+## Keep the worktree, drop the `node_modules`
+
+Unfinished work is exactly what Orchard refuses to delete, but it can still carry gigabytes of dependencies. Open **Dependencies and builds** at the bottom of the Worktrees tab to remove only those folders. Your code stays, uncommitted and unpushed changes included.
+
+It only deletes folders that Git ignores, that hold no tracked file and that are known build output, such as `node_modules`, `dist`, `.next`, `target` or `.venv`. It never deletes `.env`, and it skips a worktree with a running process or a working agent. Only idle worktrees start ticked, and you see every folder before confirming. The folders are deleted, not moved to the Trash, so reinstall before using the worktree again.
+
+How much you get back depends on your package manager. Measured on APFS with the same packages:
+
+| Package manager | Size (`du`) | Free space gained |
+| --- | --- | --- |
+| npm | 616 MB | 633 MB |
+| pnpm | 593 MB | 17 MB |
+| bun | 597 MB | 18 MB |
+
+pnpm and bun share files with their own store (uv does too by default), so deleting frees little. Orchard says so, and reports the real change in free space afterwards.
 
 ## A warning before the disk fills up
 

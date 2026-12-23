@@ -15,7 +15,8 @@ jobs:
             done
             grep -q "^slug: $d\$" "$f" || { echo "::error file=$f::slug must equal folder name"; fail=1; }
           done
-          if grep -rEl "secure\.notion-static|amazonaws\.com|notion-file-block" posts; then
+          # Match real links only, so a post may still mention these hosts in prose.
+          if grep -rEl "https?://[^][:space:])\"'<>]*(secure\.notion-static|amazonaws\.com)|notion-file-block:" posts; then
             echo "::error::expiring Notion image URLs found"; fail=1
           fi
           exit $fail
